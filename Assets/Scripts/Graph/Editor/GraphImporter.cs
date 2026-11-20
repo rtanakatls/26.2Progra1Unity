@@ -46,7 +46,10 @@ public class GraphImporter : ScriptedImporter
             case TextNode textNode:
                 runtimeNodes.Add(new TextRuntimeNode
                 {
-                    text = GetInputPortValue<string>(textNode.GetInputPortByName(TextNode.TEXT_PORT_NAME))
+                    text = GetInputPortValue<string>(textNode.GetInputPortByName(TextNode.TEXT_PORT_NAME)),
+                    waitTime=GetInputPortValue<int>(textNode.GetInputPortByName(TextNode.WAIT_TIME_PORT_NAME))              
+
+
                 });
                 break;
         }

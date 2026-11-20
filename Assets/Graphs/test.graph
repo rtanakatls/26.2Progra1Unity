@@ -49,8 +49,8 @@ MonoBehaviour:
           serializedVersion: 2
           x: -1470
           y: 1110
-          width: 938
-          height: 287
+          width: 965
+          height: 311
         m_GraphElementMetaData:
         - m_Guid:
             m_Value0: 560474460849614819
@@ -137,7 +137,7 @@ MonoBehaviour:
           serializedVersion: 2
           Hash: e3af9e788d34c7071679d6f3ff5222f2
         m_Version: 2
-        m_Position: {x: -1286.8251, y: 1121.4269}
+        m_Position: {x: -1283.5375, y: 1120.7694}
         m_Title: 
         m_Tooltip: 
         m_NodePreviewModel:
@@ -146,8 +146,10 @@ MonoBehaviour:
         m_InputConstantsById:
           m_KeyList:
           - Text
+          - WaitTime
           m_ValueList:
           - rid: 1107628676824170686
+          - rid: 1107628676824170711
         m_InputPortInfos:
           expandedPortsById:
             m_KeyList: []
@@ -226,8 +228,10 @@ MonoBehaviour:
         m_InputConstantsById:
           m_KeyList:
           - Text
+          - WaitTime
           m_ValueList:
           - rid: 1107628676824170693
+          - rid: 1107628676824170712
         m_InputPortInfos:
           expandedPortsById:
             m_KeyList: []
@@ -292,7 +296,7 @@ MonoBehaviour:
           serializedVersion: 2
           Hash: 22ad46878b0f919abe9c997353af7105
         m_Version: 2
-        m_Position: {x: -760.4029, y: 1161.3365}
+        m_Position: {x: -761.0604, y: 1161.3365}
         m_Title: 
         m_Tooltip: 
         m_NodePreviewModel:
@@ -301,8 +305,10 @@ MonoBehaviour:
         m_InputConstantsById:
           m_KeyList:
           - Text
+          - WaitTime
           m_ValueList:
           - rid: 1107628676824170704
+          - rid: 1107628676824170713
         m_InputPortInfos:
           expandedPortsById:
             m_KeyList: []
@@ -389,3 +395,15 @@ MonoBehaviour:
           m_PortDirection: 1
           m_PortOrientation: 0
           m_Title: Input
+    - rid: 1107628676824170711
+      type: {class: 'Constant`1[[System.Int32, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: 2000
+    - rid: 1107628676824170712
+      type: {class: 'Constant`1[[System.Int32, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: 5000
+    - rid: 1107628676824170713
+      type: {class: 'Constant`1[[System.Int32, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: 10000
