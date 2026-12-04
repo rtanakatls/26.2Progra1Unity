@@ -4,6 +4,7 @@ using Unity.Netcode;
 using UnityEngine.InputSystem;
 using Unity.Collections;
 using TMPro;
+using UnityEditor;
 
 public class Player : NetworkBehaviour
 {
@@ -17,6 +18,8 @@ public class Player : NetworkBehaviour
 
     [SerializeField] private TextMeshPro text;
 
+    [SerializeField] private GameObject bulletPrefab;
+    private Vector3 shootDirection;
     private void Awake()
     {
         rb=GetComponent<Rigidbody>();
@@ -88,7 +91,26 @@ public class Player : NetworkBehaviour
             }
 
             rb.linearVelocity= direction.normalized * speed;
-
+            if(direction.magnitude>0)
+            {
+                shootDirection = direction.normalized;
+            }
+            if(Keyboard.current.spaceKey.wasPressedThisFrame)
+            {
+                ShootRpc(shootDirection, transform.position);
+            }
         }
     }
+
+    [Rpc(SendTo.Server)]
+    private void ShootRpc(Vector3 direction, Vector3 position)
+    {
+        GameObject obj = Instantiate(bulletPrefab);
+        obj.transform.position = position;
+        obj.GetComponent<Bullet>().Init(direction, OwnerClientId);
+        obj.GetComponent<NetworkObject>().Spawn();
+    }
+
+
+
 }
